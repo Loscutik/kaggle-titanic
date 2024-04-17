@@ -1,0 +1,11 @@
+name: sklearn
+channels:
+  - conda-forge
+dependencies:
+  - python
+  - jupyter
+  - numpy
+  - pandas
+  - tabulate
+  - matplotlib
+  - scikit-learn
