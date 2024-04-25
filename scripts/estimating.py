@@ -1,4 +1,4 @@
-def grid_search_estimator(Hestimator,xs,ys,parameters,n_folds=10, scoring='accuracy' ): 
+def grid_search_estimator(Hestimator,xs,ys,parameters, n_folds=10, scoring='accuracy' ): 
     '''
     creates and fit GridSearchCV with the given estamator (`Hestimator`) and given parameters.
     n_folds - number of folds for KFold model, default is 10
@@ -19,7 +19,7 @@ def grid_search_estimator(Hestimator,xs,ys,parameters,n_folds=10, scoring='accur
     grid_search.fit(xs, ys)
     return grid_search
 
-def select_best_grid_search_estimator(xs, ys, estimators, scoring='accuracy'):
+def select_best_grid_search_estimator(xs, ys, estimators, n_folds=10, scoring='accuracy'):
     '''
     runs grid search for the given list of dict like
     {'name':<estimator name(for output purpose)>, 'estimator':<exemplar of an estimator>, 'params':<params for grid search> }
@@ -30,7 +30,7 @@ def select_best_grid_search_estimator(xs, ys, estimators, scoring='accuracy'):
     for estimator in estimators:
         print("\n>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> ")
         print("\n=== grid searching that one  ===\n", estimator['name'],"\n  parametrs:\n  ", estimator['params'])
-        grid_searched = grid_search_estimator(estimator['estimator'], xs, ys, estimator['params'], scoring = scoring)# grid_search_estimator(xs,ys)
+        grid_searched = grid_search_estimator(estimator['estimator'], xs, ys, estimator['params'], n_folds=n_folds, scoring = scoring)# grid_search_estimator(xs,ys)
         print("\n=== finsihed with === ")
         print("\n  Score : ", grid_searched.best_score_)
         print("\n  Params : \n", grid_searched.best_params_)

@@ -4,6 +4,7 @@ def get_validation_curve_scores(estimator, xs,ys, param_name, params_range,scori
     returns the means for each parametr's ticks
     '''
     from sklearn.model_selection import validation_curve
+    from sklearn.model_selection import StratifiedKFold
     import numpy as np
 
     train_scores, test_scores = validation_curve(estimator,
@@ -12,7 +13,7 @@ def get_validation_curve_scores(estimator, xs,ys, param_name, params_range,scori
                                                 param_name=param_name,
                                                 param_range=params_range,
                                                 scoring=scoring,
-                                                cv = 10,
+                                                cv = StratifiedKFold(n_splits=10, shuffle=True),
                                                 n_jobs=-1) 
 
     return np.mean(train_scores, axis=1), np.mean(test_scores, axis=1)

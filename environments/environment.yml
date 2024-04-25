@@ -1,4 +1,4 @@
-name: sklearn
+name: sklearn_d
 channels:
   - conda-forge
 dependencies:
